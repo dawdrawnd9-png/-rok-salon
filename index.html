@@ -1,182 +1,323 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080808">
-  <title>ROK SALON</title>
-
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: #080808;
-      color: #f5f0e5;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-
-    header {
-      padding: 35px 15px;
-      border-bottom: 1px solid #b99548;
-    }
-
-    h1 {
-      color: #d6b66b;
-      font-size: 40px;
-      letter-spacing: 4px;
-      margin: 12px;
-    }
-
-    .subtitle { color: #aaa; }
-
-    select {
-      background: #171717;
-      color: #d6b66b;
-      border: 1px solid #b99548;
-      padding: 10px;
-      border-radius: 8px;
-      margin-top: 12px;
-    }
-
-    main { padding: 25px 15px; }
-
-    .card {
-      max-width: 440px;
-      margin: 18px auto;
-      padding: 25px;
-      border: 1px solid #8e7138;
-      border-radius: 14px;
-      background: #141414;
-    }
-
-    h2 { color: #d6b66b; }
-
-    button {
-      background: #c5a45d;
-      color: #080808;
-      border: 0;
-      border-radius: 8px;
-      padding: 13px 25px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    footer {
-      color: #888;
-      padding: 30px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>ROK SALON</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#eee;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px;border-bottom:1px solid #b99445}
+h1,h2,h3{color:#d8b45d}
+h1{letter-spacing:4px}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:14px}
+button{background:#c9a34e;color:#111;border:0;border-radius:7px;padding:12px 17px;font-weight:bold;cursor:pointer}
+.secondary{background:#222;color:#d8b45d;border:1px solid #8e7138}
+select,input,textarea{width:100%;padding:12px;margin:7px 0 14px;background:#171717;color:white;border:1px solid #514329;border-radius:7px}
+main{max-width:760px;margin:auto;padding:16px}
+section{background:#121212;border:1px solid #493b22;border-radius:12px;padding:20px;margin:14px 0}
+p{line-height:1.7;color:#ccc}
+.hidden{display:none!important}
+.gold{color:#d8b45d}
+.muted{color:#999;font-size:14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1}
+.item{border-bottom:1px solid #333;padding:10px 0}
+footer{text-align:center;color:#777;padding:25px}
+</style>
 </head>
-
 <body>
+<header>
+<h1>ROK SALON</h1>
+<p data-i18n="tagline">الأناقة تبدأ من هنا</p>
+</header>
+<nav>
+<select id="language">
+<option value="ar">العربية</option>
+<option value="ku">Kurdî</option>
+<option value="en">English</option>
+</select>
+<button class="secondary" onclick="showSection('home')" data-i18n="home">الرئيسية</button>
+<button class="secondary" onclick="showSection('account')" data-i18n="account">حسابي</button>
+<button class="secondary" onclick="showSection('booking')" data-i18n="booking">حجز موعد</button>
+</nav>
+<main>
+<section id="home">
+<h2 data-i18n="welcome">أهلاً بك في ROK SALON</h2>
+<p data-i18n="welcomeText">نقدم لك تجربة حلاقة أنيقة واحترافية.</p>
+<h3 data-i18n="services">خدماتنا</h3>
+<p data-i18n="servicesText">قص شعر • تحديد لحية • تسريحات • عناية شخصية</p>
+<h3 data-i18n="offer">عرض الوفاء</h3>
+<p data-i18n="offerText">بعد 5 حلاقات مدفوعة، السادسة مجاناً.</p>
+<div class="actions">
+<button onclick="showSection('account')" data-i18n="createAccount">إنشاء حساب / دخول</button>
+<button class="secondary" onclick="showSection('booking')" data-i18n="bookNow">احجز الآن</button>
+</div>
+</section>
+<section id="account" class="hidden">
+  <div id="authArea">
+    <h2 data-i18n="register">إنشاء حساب</h2>
+    <form id="registerForm">
+      <label data-i18n="name">الاسم</label>
+      <input id="regName" required autocomplete="name">
 
-  <header>
-    <h1>ROK SALON</h1>
-    <p class="subtitle" data-i="tagline">
-      الفخامة تبدأ من التفاصيل
-    </p>
+      <label data-i18n="email">البريد الإلكتروني</label>
+      <input id="regEmail" type="email" required autocomplete="email">
 
-    <select id="language" onchange="changeLanguage(this.value)">
-      <option value="ar">العربية</option>
-      <option value="ku">Kurdî</option>
-      <option value="en">English</option>
+      <label data-i18n="password">كلمة المرور</label>
+      <input id="regPassword" type="password" minlength="6" required autocomplete="new-password">
+
+      <button type="submit" data-i18n="registerBtn">إنشاء الحساب</button>
+    </form>
+
+    <hr>
+    <h2 data-i18n="login">تسجيل الدخول</h2>
+    <form id="loginForm">
+      <label data-i18n="email">البريد الإلكتروني</label>
+      <input id="loginEmail" type="email" required autocomplete="email">
+
+      <label data-i18n="password">كلمة المرور</label>
+      <input id="loginPassword" type="password" required autocomplete="current-password">
+
+      <button type="submit" data-i18n="loginBtn">دخول</button>
+    </form>
+  </div>
+
+  <div id="profileArea" class="hidden">
+    <h2 data-i18n="profile">ملفي الشخصي</h2>
+    <p><span data-i18n="name">الاسم</span>: <strong id="profileName" class="gold"></strong></p>
+    <p><span data-i18n="email">البريد الإلكتروني</span>: <span id="profileEmail"></span></p>
+
+    <h3 data-i18n="loyalty">نظام الحلاقات</h3>
+    <p id="loyaltyCount">—</p>
+    <p class="muted" data-i18n="loyaltyNote">بعد 5 حلاقات مدفوعة تحصل على حلاقة مجانية.</p>
+
+    <h3 data-i18n="haircutHistory">سجل الحلاقات</h3>
+    <div id="haircutList"></div>
+
+    <h3 data-i18n="bookingHistory">حجوزاتي</h3>
+    <div id="bookingList"></div>
+
+    <button class="secondary" id="logoutBtn" data-i18n="logout">تسجيل الخروج</button>
+  </div>
+
+  <p id="accountMessage" class="gold" role="status"></p>
+</section>
+
+<section id="booking" class="hidden">
+  <h2 data-i18n="bookingTitle">حجز موعد</h2>
+
+  <form id="bookingForm">
+    <label data-i18n="service">الخدمة</label>
+    <select id="service" required>
+      <option value="Haircut" data-i18n="haircut">قص شعر</option>
+      <option value="Beard" data-i18n="beard">تحديد لحية</option>
+      <option value="Haircut and Beard" data-i18n="both">شعر ولحية</option>
     </select>
-  </header>
 
-  <main>
+    <label data-i18n="date">التاريخ</label>
+    <input id="bookingDate" type="date" required>
 
-    <section class="card">
-      <h2 data-i="welcome">أهلاً بك في ROK SALON</h2>
-      <p data-i="intro">قصّتك، أناقتك، وهويتك.</p>
-      <p data-i="details">
-        نعتني بتفاصيل إطلالتك لنقدم لك تجربة مميزة.
-      </p>
-    </section>
+    <label data-i18n="time">الوقت</label>
+    <input id="bookingTime" type="time" required>
 
-    <section class="card">
-      <h2 data-i="services">خدماتنا</h2>
-      <p data-i="haircut">قص الشعر والعناية بالمظهر</p>
-      <p data-i="booking">احجز موعدك قريباً</p>
-      <button onclick="showSoon()" data-i="book">
-        احجز موعداً
-      </button>
-    </section>
+    <label data-i18n="note">ملاحظات (اختياري)</label>
+    <textarea id="bookingNote" rows="3"></textarea>
 
-    <section class="card">
-      <h2 data-i="loyalty">برنامج الولاء</h2>
-      <p data-i="offer">
-        بعد 5 حلاقات مدفوعة، الحلاقة السادسة مجاناً.
-      </p>
-    </section>
+    <button type="submit" data-i18n="sendBooking">إرسال طلب الحجز</button>
+  </form>
 
-  </main>
+  <p id="bookingMessage" class="gold" role="status"></p>
+</section>
+</main>
 
-  <footer>© 2026 ROK SALON</footer>
+<footer>ROK SALON © 2026</footer>
+<script type="module" src="app.js"></script>
 
-  <script>
-    const messages = {
-      ar: {
-        tagline: "الفخامة تبدأ من التفاصيل",
-        welcome: "أهلاً بك في ROK SALON",
-        intro: "قصّتك، أناقتك، وهويتك.",
-        details: "نعتني بتفاصيل إطلالتك لنقدم لك تجربة مميزة.",
-        services: "خدماتنا",
-        haircut: "قص الشعر والعناية بالمظهر",
-        booking: "احجز موعدك قريباً",
-        book: "احجز موعداً",
-        loyalty: "برنامج الولاء",
-        offer: "بعد 5 حلاقات مدفوعة، الحلاقة السادسة مجاناً.",
-        soon: "سيتم تفعيل الحجز قريباً"
-      },
+<script>
+const translations = {
+ar: {
+tagline:"الأناقة تبدأ من هنا",home:"الرئيسية",account:"حسابي",booking:"حجز موعد",
+welcome:"أهلاً بك في ROK SALON",welcomeText:"نقدم لك تجربة حلاقة أنيقة واحترافية.",
+services:"خدماتنا",servicesText:"قص شعر • تحديد لحية • تسريحات • عناية شخصية",
+offer:"عرض الوفاء",offerText:"بعد 5 حلاقات مدفوعة، السادسة مجاناً.",
+createAccount:"إنشاء حساب / تسجيل الدخول",bookNow:"احجز الآن",
+register:"إنشاء حساب",name:"الاسم",email:"البريد الإلكتروني",password:"كلمة المرور",
+registerBtn:"إنشاء الحساب",login:"تسجيل الدخول",loginBtn:"دخول",profile:"ملفي الشخصي",
+loyalty:"نظام الحلاقات",loyaltyNote:"بعد 5 حلاقات مدفوعة تحصل على حلاقة مجانية.",
+haircutHistory:"سجل الحلاقات",bookingHistory:"حجوزاتي",logout:"تسجيل الخروج",
+bookingTitle:"حجز موعد",service:"الخدمة",haircut:"قص شعر",beard:"تحديد لحية",
+both:"شعر ولحية",date:"التاريخ",time:"الوقت",note:"ملاحظات (اختياري)",
+sendBooking:"إرسال طلب الحجز",paid:"الحلاقات المدفوعة",free:"لديك حلاقة مجانية مستحقة",
+remaining:"باقي لك",untilFree:"حلاقات للحلاقة المجانية",noRecords:"لا توجد سجلات بعد.",
+successRegister:"تم إنشاء الحساب.",successLogin:"تم تسجيل الدخول.",
+successBooking:"تم إرسال طلب الحجز.",error:"حدث خطأ: ",
+loginFirst:"سجل الدخول أولاً لإتمام الحجز.",logoutDone:"تم تسجيل الخروج."
+},
+en: {
+tagline:"Elegance starts here",home:"Home",account:"My Account",booking:"Book",
+welcome:"Welcome to ROK SALON",welcomeText:"A stylish and professional barber experience.",
+services:"Our Services",servicesText:"Haircut • Beard trim • Styling • Grooming",
+offer:"Loyalty Offer",offerText:"After 5 paid haircuts, your 6th haircut is free.",
+createAccount:"Register / Login",bookNow:"Book Now",register:"Create Account",
+name:"Name",email:"Email",password:"Password",registerBtn:"Create Account",
+login:"Login",loginBtn:"Sign In",profile:"My Profile",loyalty:"Haircut Loyalty",
+loyaltyNote:"Get a free haircut after 5 paid haircuts.",haircutHistory:"Haircut History",
+bookingHistory:"My Bookings",logout:"Log Out",bookingTitle:"Book an Appointment",
+service:"Service",haircut:"Haircut",beard:"Beard Trim",both:"Haircut and Beard",
+date:"Date",time:"Time",note:"Notes (optional)",sendBooking:"Submit Booking",
+paid:"Paid haircuts",free:"You have a free haircut available",remaining:"Only",
+untilFree:"more haircuts until your free one",noRecords:"No records yet.",
+successRegister:"Account created.",successLogin:"Logged in.",successBooking:"Booking request sent.",
+error:"An error occurred: ",loginFirst:"Please log in before booking.",logoutDone:"Logged out."
+},
+ku: {
+tagline:"Şêwe ji vir dest pê dike",home:"Mal",account:"Hesabê min",booking:"Rezervasyon",
+welcome:"Bi xêr hatî ROK SALON",welcomeText:"Em tecrûbeyeke porbirînê ya profesyonel pêşkêş dikin.",
+services:"Xizmetên me",servicesText:"Porbirîn • Rîh • Şêwaz • Lênêrîn",
+offer:"Pêşniyara dilsozî",offerText:"Piştî 5 porbirînên pere dayî, ya şeşem belaş e.",
+createAccount:"Hesab çêke / Têkeve",bookNow:"Niha rezerv bike",
+register:"Hesab çêke",name:"Nav",email:"E-name",password:"Şîfre",
+registerBtn:"Hesab çêke",login:"Têketin",loginBtn:"Têkeve",profile:"Profîla min",
+loyalty:"Pergala porbirînê",loyaltyNote:"Piştî 5 porbirînên pere dayî, yek belaş bistîne.",
+haircutHistory:"Dîroka porbirînê",bookingHistory:"Rezervasyonên min",logout:"Derkeve",
+bookingTitle:"Demekê rezerv bike",service:"Xizmet",haircut:"Porbirîn",beard:"Rîh",
+both:"Por û rîh",date:"Dîrok",time:"Dem",note:"Nîşe (vebijarkî)",
+sendBooking:"Daxwaza rezervasyonê bişîne",paid:"Porbirînên pere dayî",
+free:"Tu porbirîneke belaş heye",remaining:"Tenê",untilFree:"porbirîn heta ya belaş",
+noRecords:"Hêj tomar tune.",successRegister:"Hesab hate çêkirin.",
+successLogin:"Têketin pêk hat.",successBooking:"Daxwaza rezervasyonê hat şandin.",
+error:"Çewtî çêbû: ",loginFirst:"Ji kerema xwe pêşî têkeve.",logoutDone:"Derketî."
+}
+};
 
-      ku: {
-        tagline: "Şêniya xwe ji hûrguliyan dest pê dike",
-        welcome: "Bi xêr hatî ROK SALON",
-        intro: "Porê te, şêwaza te, nasnameya te.",
-        details: "Em ji bo te ezmûneke taybet amade dikin.",
-        services: "Xizmetên me",
-        haircut: "Birîna por û lênêrîna xuyabûnê",
-        booking: "Demekê nêzîk veqetîne",
-        book: "Demekê veqetîne",
-        loyalty: "Bernameya dilsoziyê",
-        offer: "Piştî 5 birînên pere dayî, birîna şeşem belaş e.",
-        soon: "Veqetandina demê dê zû were çalak kirin"
-      },
+let currentLang = "ar";
 
-      en: {
-        tagline: "Luxury starts with the details",
-        welcome: "Welcome to ROK SALON",
-        intro: "Your haircut, your style, your identity.",
-        details: "We care about every detail to give you a special experience.",
-        services: "Our Services",
-        haircut: "Haircuts and grooming",
-        booking: "Book your appointment soon",
-        book: "Book an appointment",
-        loyalty: "Loyalty Program",
-        offer: "After 5 paid haircuts, your 6th haircut is free.",
-        soon: "Booking will be available soon"
-      }
-    };
+function setLanguage(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
-    function changeLanguage(lang) {
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-
-      document.querySelectorAll("[data-i]").forEach(el => {
-        el.textContent = messages[lang][el.dataset.i];
-      });
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (translations[lang][key]) {
+      el.textContent = translations[lang][key];
     }
+  });
+}
 
-    function showSoon() {
-      const lang = document.getElementById("language").value;
-      alert(messages[lang].soon);
+document.getElementById("language").addEventListener("change", e => {
+  setLanguage(e.target.value);
+});
+
+function showSection(id) {
+  ["home", "account", "booking"].forEach(section => {
+    document.getElementById(section).classList.toggle("hidden", section !== id);
+  });
+}
+
+function message(id, text) {
+  document.getElementById(id).textContent = text;
+}
+
+function errorText(err) {
+  return translations[currentLang].error + (err?.message || "");
+}
+
+document.getElementById("registerForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  try {
+    await window.rokSalon.register(
+      document.getElementById("regName").value.trim(),
+      document.getElementById("regEmail").value.trim(),
+      document.getElementById("regPassword").value
+    );
+    message("accountMessage", translations[currentLang].successRegister);
+    e.target.reset();
+  } catch (err) {
+    message("accountMessage", errorText(err));
+  }
+});
+
+document.getElementById("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  try {
+    await window.rokSalon.login(
+      document.getElementById("loginEmail").value.trim(),
+      document.getElementById("loginPassword").value
+    );
+    message("accountMessage", translations[currentLang].successLogin);
+  } catch (err) {
+    message("accountMessage", errorText(err));
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  try {
+    await window.rokSalon.logout();
+  } catch (err) {
+    message("accountMessage", errorText(err));
+  }
+});
+
+document.getElementById("bookingForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  try {
+    if (!window.rokSalon) throw new Error("Firebase is not ready.");
+    await window.rokSalon.createBooking({
+      service: document.getElementById("service").value,
+      date: document.getElementById("bookingDate").value,
+      time: document.getElementById("bookingTime").value,
+      note: document.getElementById("bookingNote").value.trim()
+    });
+    message("bookingMessage", translations[currentLang].successBooking);
+    e.target.reset();
+  } catch (err) {
+    message("bookingMessage", errorText(err));
+  }
+});
+
+if (window.rokSalon) {
+  window.rokSalon.onUserChange(async user => {
+    const loggedIn = !!user;
+    document.getElementById("authArea").classList.toggle("hidden", loggedIn);
+    document.getElementById("profileArea").classList.toggle("hidden", !loggedIn);
+
+    if (!loggedIn) return;
+
+    try {
+      const profile = await window.rokSalon.getProfile();
+      document.getElementById("profileName").textContent = profile?.name || "";
+      document.getElementById("profileEmail").textContent = user.email || "";
+
+      const haircuts = await window.rokSalon.getMyHaircuts();
+      const paid = haircuts.filter(h => h.type === "paid").length;
+      const free = haircuts.filter(h => h.type === "free").length;
+      const count = paid % 5;
+
+      document.getElementById("loyaltyCount").textContent =
+        free > 0 && paid % 5 === 0
+          ? translations[currentLang].free
+          : translations[currentLang].paid + ": " + paid + " — " +
+            translations[currentLang].remaining + " " + (5 - count) + " " +
+            translations[currentLang].untilFree;
+
+      document.getElementById("haircutList").textContent =
+        haircuts.length ? haircuts.map(h => h.type + " — " + (h.date || "")).join("\n") :
+        translations[currentLang].noRecords;
+
+      const bookings = await window.rokSalon.getMyBookings();
+      document.getElementById("bookingList").textContent =
+        bookings.length ? bookings.map(b => b.service + " — " + b.date + " " + b.time).join("\n") :
+        translations[currentLang].noRecords;
+    } catch (err) {
+      message("accountMessage", errorText(err));
     }
-  </script>
+  });
+}
 
-  <script type="module" src="app.js"></script>
-
+setLanguage("ar");
+</script>
 </body>
 </html>
