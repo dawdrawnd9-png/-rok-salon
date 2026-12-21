@@ -23,7 +23,8 @@ import {
 
 // ضع مفتاح Firebase الخاص بمشروعك مكان النص أدناه
 const firebaseConfig = {
-  apiKey: "PASTE_YOUR_FIREBASE_API_KEY_HERE",
+  apiKey:
+    "AIzaSyCh26IDL1cWDkzMlHtYt-M2aXWChk7Jf-w",
   authDomain: "rok-salon-ddba3.firebaseapp.com",
   projectId: "rok-salon-ddba3",
   storageBucket: "rok-salon-ddba3.firebasestorage.app",
