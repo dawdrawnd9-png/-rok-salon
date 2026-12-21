@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>ROK SALON</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#f5f0e5;font-family:Arial,sans-serif;text-align:center}
+header{padding:35px 15px;border-bottom:1px solid #b99548}
+h1{color:#d6b66b;font-size:40px;letter-spacing:4px;margin:12px}
+.subtitle{color:#aaa}
+select{background:#171717;color:#d6b66b;border:1px solid #b99548;padding:10px;border-radius:8px}
+main{padding:25px 15px}
+.card{max-width:440px;margin:18px auto;padding:25px;border:1px solid #8e7138;border-radius:14px;background:#141414}
+h2{color:#d6b66b}
+button{background:#c5a45d;color:#080808;border:0;border-radius:8px;padding:13px 25px;font-size:16px;font-weight:bold}
+footer{color:#888;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<h1>ROK SALON</h1>
+<p class="subtitle" data-i="tagline">الفخامة تبدأ من التفاصيل</p>
+<select id="language" onchange="changeLanguage(this.value)">
+<option value="ar">العربية</option>
+<option value="ku">Kurdî</option>
+<option value="en">English</option>
+</select>
+</header>
+
+<main>
+<section class="card">
+<h2 data-i="welcome">أهلاً بك في ROK SALON</h2>
+<p data-i="intro">قصّتك، أناقتك، وهويتك.</p>
+<p data-i="details">نعتني بتفاصيل إطلالتك لنقدم لك تجربة مميزة.</p>
+</section>
+
+<section class="card">
+<h2 data-i="services">خدماتنا</h2>
+<p data-i="haircut">قص الشعر والعناية بالمظهر</p>
+<p data-i="booking">احجز موعدك قريباً</p>
+<button onclick="alert(messages[document.getElementById('language').value].soon)" data-i="book">احجز موعداً</button>
+</section>
+
+<section class="card">
+<h2 data-i="loyalty">برنامج الولاء</h2>
+<p data-i="offer">بعد 5 حلاقات مدفوعة، الحلاقة السادسة مجاناً.</p>
+</section>
+</main>
+
+<footer>© 2026 ROK SALON</footer>
+
+<script>
+const messages={
+ar:{
+tagline:"الفخامة تبدأ من التفاصيل",
+welcome:"أهلاً بك في ROK SALON",
+intro:"قصّتك، أناقتك، وهويتك.",
+details:"نعتني بتفاصيل إطلالتك لنقدم لك تجربة مميزة.",
+services:"خدماتنا",haircut:"قص الشعر والعناية بالمظهر",
+booking:"احجز موعدك قريباً",book:"احجز موعداً",
+loyalty:"برنامج الولاء",
+offer:"بعد 5 حلاقات مدفوعة، الحلاقة السادسة مجاناً.",
+soon:"سيتم تفعيل الحجز قريباً"
+},
+ku:{
+tagline:"Şêniya xwe ji hûrguliyan dest pê dike",
+welcome:"Bi xêr hatî ROK SALON",
+intro:"Porê te, şêwaza te, nasnameya te.",
+details:"Em ji bo te ezmûneke taybet amade dikin.",
+services:"Xizmetên me",haircut:"Birîna por û lênêrîna xuyabûnê",
+booking:"Nîşanekê nêzîk veqetîne",
+book:"Demekê veqetîne",
+loyalty:"Bernameya dilsoziyê",
+offer:"Piştî 5 birînên pere dayî, birîna şeşem belaş e.",
+soon:"Veqetandina demê dê zû were çalak kirin"
+},
+en:{
+tagline:"Luxury starts with the details",
+welcome:"Welcome to ROK SALON",
+intro:"Your haircut, your style, your identity.",
+details:"We care about every detail to give you a special experience.",
+services:"Our Services",haircut:"Haircuts and grooming",
+booking:"Book your appointment soon",
+book:"Book an appointment",
+loyalty:"Loyalty Program",
+offer:"After 5 paid haircuts, your 6th haircut is free.",
+soon:"Booking will be available soon"
+}
+};
+
+function changeLanguage(lang){
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-i]").forEach(el=>{
+el.textContent=messages[lang][el.dataset.i];
+});
+}
+</script>
+</body>
+</html>
