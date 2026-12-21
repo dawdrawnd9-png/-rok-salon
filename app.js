@@ -19,7 +19,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "ضع_API_KEY_هنا",
+  apiKey: "AIzaSyCh26IDL1cWDkzMlHtYt-M2aXWChk7Jf-w", 
   authDomain: "rok-salon-ddba3.firebaseapp.com",
   projectId: "rok-salon-ddba3",
   storageBucket: "rok-salon-ddba3.firebasestorage.app",
